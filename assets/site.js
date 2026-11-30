@@ -91,7 +91,11 @@
     const details = [meeting.time, meeting.timezone, meeting.venue]
       .filter(Boolean)
       .join(" · ");
-    const speaker = meeting.speaker || "Speaker to be announced";
+    const speaker = escapeHtml(meeting.speaker || "Speaker to be announced");
+    const speakerUrl = meeting.speaker ? safeUrl(meeting.speaker_url) : "";
+    const speakerLabel = speakerUrl
+      ? `<a href="${speakerUrl}" target="_blank" rel="noreferrer">${speaker}</a>`
+      : speaker;
     const title = meeting.title || "Topic to be announced";
     const datetime = dateValue(meeting.date)
       ? ` datetime="${escapeHtml(meeting.date)}"`
@@ -107,7 +111,7 @@
           <span class="group-tag ${group}">${escapeHtml(groupName(group))}</span>
           <h3>${escapeHtml(title)}</h3>
           <p class="meeting-speaker">
-            ${escapeHtml(speaker)}${meeting.affiliation ? `<span> · ${escapeHtml(meeting.affiliation)}</span>` : ""}
+            ${speakerLabel}${meeting.affiliation ? `<span> · ${escapeHtml(meeting.affiliation)}</span>` : ""}
           </p>
           ${meeting.summary ? `<p class="meeting-summary">${escapeHtml(meeting.summary)}</p>` : ""}
         </div>
