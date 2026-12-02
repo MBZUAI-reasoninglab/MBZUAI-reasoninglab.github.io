@@ -69,9 +69,11 @@
   }
 
   function materialLinks(meeting) {
+    const slidesLabel = safeUrl(meeting.wrapup_slides_url) ? "Full presentation" : "Slides";
     const options = [
       ["Paper", meeting.paper_url],
-      ["Slides", meeting.slides_url],
+      [slidesLabel, meeting.slides_url],
+      ["Wrap-up presentation", meeting.wrapup_slides_url],
       ["Code", meeting.code_url],
       ["Video", meeting.video_url],
     ];
@@ -84,6 +86,10 @@
     return links.length
       ? `<div class="meeting-links" aria-label="Session materials">${links.join("")}</div>`
       : "";
+  }
+
+  function formatSummary(summary) {
+    return escapeHtml(summary).replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
   }
 
   function meetingMarkup(meeting) {
@@ -113,7 +119,7 @@
           <p class="meeting-speaker">
             ${speakerLabel}${meeting.affiliation ? `<span> · ${escapeHtml(meeting.affiliation)}</span>` : ""}
           </p>
-          ${meeting.summary ? `<p class="meeting-summary">${escapeHtml(meeting.summary)}</p>` : ""}
+          ${meeting.summary ? `<p class="meeting-summary">${formatSummary(meeting.summary)}</p>` : ""}
         </div>
         <div class="meeting-materials">${materialLinks(meeting)}</div>
       </article>`;
